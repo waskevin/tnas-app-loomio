@@ -1,0 +1,6 @@
+services:
+  loomio:
+    image: loomio/loomio:master
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
