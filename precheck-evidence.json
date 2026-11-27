@@ -1,0 +1,14 @@
+{
+  "number": 42,
+  "name": "Loomio",
+  "dual_arch": true,
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "evidence": "http_screenshot",
+  "screenshot_path": "precheck-screenshots/loomio/x86_64/reprecheck.png",
+  "precheck_status": "http_ok",
+  "runtime_note": "x86_64 NAS loomio/loomio:master started with PostgreSQL and Redis dependencies; dashboard sign-in page returned HTTP 200 and screenshot captured.",
+  "submission_status": "not_submitted"
+}
