@@ -1,6 +1,73 @@
 services:
-  loomio:
+  app:
+    image: loomio/loomio:master
+    restart: unless-stopped
+    ports:
+      - "10542:3000"
+    environment:
+      TZ: Asia/Shanghai
+      RAILS_ENV: production
+      DATABASE_URL: postgresql://postgres:loomio-postgres-password@db/loomio_production
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY_BASE: change-this-secret-key-before-production-0123456789abcdef0123456789abcdef
+      CANONICAL_HOST: localhost:10542
+      TASK: web
+    volumes:
+      - ./uploads:/loomio/public/system
+      - ./storage:/loomio/storage
+      - ./files:/loomio/public/files
+      - ./plugins:/loomio/plugins/docker
+      - ./import:/import
+      - ./tmp:/loomio/tmp
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
     image: loomio/loomio:master
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
+      RAILS_ENV: production
+      DATABASE_URL: postgresql://postgres:loomio-postgres-password@db/loomio_production
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY_BASE: change-this-secret-key-before-production-0123456789abcdef0123456789abcdef
+      TASK: worker
+    volumes:
+      - ./uploads:/loomio/public/system
+      - ./storage:/loomio/storage
+      - ./files:/loomio/public/files
+      - ./plugins:/loomio/plugins/docker
+      - ./import:/import
+      - ./tmp:/loomio/tmp
+    depends_on:
+      app:
+        condition: service_started
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: loomio-postgres-password
+      POSTGRES_DB: loomio_production
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d loomio_production"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - ./redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
