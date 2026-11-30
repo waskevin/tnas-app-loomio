@@ -7,7 +7,7 @@
     "arm64"
   ],
   "evidence": "http_screenshot",
-  "screenshot_path": "precheck-screenshots/loomio/x86_64/run-official.png",
+  "screenshot_path": "precheck-screenshots/loomio/x86_64/remediation-1.0.1.png",
   "precheck_status": "passed",
   "runtime_note": "x86_64 NAS loomio/loomio:master started with PostgreSQL and Redis dependencies; dashboard sign-in page returned HTTP 200 and screenshot captured.",
   "submission_status": "not_submitted",
