@@ -7,10 +7,10 @@ services:
     environment:
       TZ: Asia/Shanghai
       RAILS_ENV: production
-      DATABASE_URL: postgresql://postgres:loomio-postgres-password@db/loomio_production
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set_a_strong_postgres_password}@db/loomio_production
       REDIS_URL: redis://redis:6379/0
-      SECRET_KEY_BASE: change-this-secret-key-before-production-0123456789abcdef0123456789abcdef
-      CANONICAL_HOST: localhost:10542
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set_a_long_random_secret_key}
+      CANONICAL_HOST: ${CANONICAL_HOST:?set_canonical_host}
       TASK: web
     volumes:
       - ./uploads:/loomio/public/system
@@ -31,9 +31,9 @@ services:
     environment:
       TZ: Asia/Shanghai
       RAILS_ENV: production
-      DATABASE_URL: postgresql://postgres:loomio-postgres-password@db/loomio_production
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set_a_strong_postgres_password}@db/loomio_production
       REDIS_URL: redis://redis:6379/0
-      SECRET_KEY_BASE: change-this-secret-key-before-production-0123456789abcdef0123456789abcdef
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set_a_long_random_secret_key}
       TASK: worker
     volumes:
       - ./uploads:/loomio/public/system
