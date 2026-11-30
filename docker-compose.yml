@@ -50,7 +50,7 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_PASSWORD: loomio-postgres-password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set_a_strong_postgres_password}
       POSTGRES_DB: loomio_production
     volumes:
       - ./pgdata:/var/lib/postgresql/data
